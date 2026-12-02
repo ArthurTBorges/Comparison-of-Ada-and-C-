@@ -1,4 +1,4 @@
- // teste apenas
+-- Exemplo de identificadores e amarracoes em Ada 95
 with Ada.Text_IO; use Ada.Text_IO;
 
 procedure Identificadores is
