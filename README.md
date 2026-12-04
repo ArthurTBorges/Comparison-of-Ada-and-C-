@@ -3,16 +3,15 @@ A comparative study of Ada and C++, exploring their syntax, programming paradigm
 
 ## Estrutura do projeto
 
-- `ADA/`: exemplos e análises organizados por escopo, tipos, memória, expressões e modularização.
-- `C++/`: exemplos e análises organizados pelos mesmos temas.
-- `comparacoes/`: comparações diretas entre as linguagens.
-- `comparacoes/experimentos/`: experimentos práticos.
+- `ADA/`: exemplos organizados por tema (`escopo/`, `tipos/`, `memoria/`, `expressoes/`, `modularizacao/`, `compilacao_separada/`, `polimorfismo/`, `programacao_generica/`, `sobrecarga/`, `tratamento_excecao/`).
+- `C++/`: exemplos equivalentes organizados pelos mesmos temas.
+- `comparacoes/experimentos/`: registro dos experimentos práticos, comandos e resultados observados.
 - `docs/referencias.md`: referências utilizadas no projeto.
 - `LICENSE`: licença do projeto, ainda a definir.
 
 # Como Executar o Projeto
 
-Guia rápido para configurar o ambiente Docker, compilar e executar os códigos em **Ada** e **C++**.
+Guia rápido para configurar o ambiente Docker, compilar e executar os códigos em **Ada 2012** e **C++17**.
 
 ## 1. Construir a imagem Docker
 
@@ -40,16 +39,18 @@ Sempre que for programar ou testar códigos, inicie o container a partir da **ra
 
 ## 3. Compilar e executar os códigos
 
-Já dentro do terminal do container, acesse a pasta desejada e execute os comandos de compilação (substituindo `<subpasta>` e `arquivo` pelos nomes reais):
+Já dentro do terminal do container, acesse a pasta desejada e execute os comandos de compilação para **Ada 2012** (`-gnat2012`) e **C++17** (`-std=c++17`):
 
-### Ada
+### Ada 2012
+Para exemplos de arquivo único ou pacotes com unidades dependentes (o `gnatmake` resolve automaticamente `.ads`, `.adb` e subunidades `separate`):
 ```bash
 cd /workspace/ADA/<subpasta>
-gnatmake -gnat95 arquivo.adb && ./arquivo
+gnatmake -gnat2012 <arquivo_principal>.adb && ./<arquivo_principal>
 ```
 
-### C++
+### C++17
+Para exemplos de arquivo único (`escopo`, `polimorfismo`, `programacao_generica`, `sobrecarga`, `tratamento_excecao`):
 ```bash
 cd /workspace/C++/<subpasta>
-g++ -std=c++20 -Wall -Wextra arquivo.cpp -o arquivo && ./arquivo
+g++ -std=c++17 -Wall -Wextra <arquivo>.cpp -o <arquivo> && ./<arquivo>
 ```
