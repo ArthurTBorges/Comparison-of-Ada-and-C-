@@ -54,3 +54,6 @@ Para exemplos de arquivo único (`escopo`, `polimorfismo`, `programacao_generica
 cd /workspace/C++/<subpasta>
 g++ -std=c++17 -Wall -Wextra <arquivo>.cpp -o <arquivo> && ./<arquivo>
 ```
+## Uso de Inteligência Artificial
+
+Para facilitar o desenvolvimento deste trabalho e superar a falta de familiaridade dos integrantes com as linguagens de programação utilizadas, foram utilizadas as plataformas **Gemini**, **GPT** e **Claude**. Essas ferramentas foram usadas para a procura referências técnicas a serem consultadas além do esclarecimento de dúvidas na construção e revisão dos códigos.
