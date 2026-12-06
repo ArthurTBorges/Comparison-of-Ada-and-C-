@@ -1,0 +1,19 @@
+## Abstração
+
+* **Como Ada 2012 trata o conceito:** Ada 2012 separa explicitamente a abstração de processos e a abstração de dados. Na abstração de processos, a linguagem distingue sintaticamente `procedure` (subprograma que executa uma ação e não retorna valor) de `function` (subprograma que computa e retorna um resultado), complementados por funções de expressão (*expression functions*) introduzidas em Ada 2012 para definições concisas. Na abstração de dados, Ada utiliza registros (`record`) para agrupar campos heterogêneos, mantendo as operações definidas separadamente dentro do mesmo pacote (`package`) e permitindo, desde Ada 2005/2012, a notação prefixada (`Obj.Operacao`) para tipos com tag.
+* **Como C++17 trata o conceito:** C++17 realiza a abstração de processos por meio de funções livres, métodos membros e funções `constexpr` ou *templates* de função, utilizando o tipo `void` para indicar procedimentos sem retorno. Para a abstração de dados, a linguagem oferece `struct` e `class`, unificando a definição dos atributos internos e das operações (métodos) dentro do mesmo bloco sintático, além de recursos modernos como *structured bindings* para decompor abstrações de dados de forma legível.
+* **Principais diferenças:** Enquanto Ada 2012 distingue formalmente procedimentos de funções e separa a estrutura de dados (`record`) das operações que a manipulam no escopo do pacote, C++17 unifica funções e procedimentos sob uma única sintaxe e agrupa dados e métodos dentro da mesma definição de classe ou estrutura.
+* **Decisão de Projeto:** Ada foi concebida sob a influência da programação estruturada e modular clássica, na qual tornar explícita a diferença entre operações que alteram estado (`procedure`) e operações que apenas computam valores (`function`) melhora a verificação formal e a legibilidade. C++17 herdou a sintaxe unificada de funções do C e consolidou o paradigma orientado a objetos e genérico ao acoplar estado e comportamento em classes.
+* **Vantagens:**
+  * **Ada 2012:** Clareza semântica imediata sobre a finalidade de cada subprograma e forte suporte à especificação de contratos (`Pre` e `Post` conditions introduzidas em Ada 2012) sobre abstrações de processo.
+  * **C++17:** Coesão sintática ao reunir dados e operações em classes, facilidade para encadeamento de chamadas de métodos e integração natural com programação genérica.
+* **Desvantagens:**
+  * **Ada 2012:** Registros comuns sem `tagged` não suportam a notação `objeto.metodo()`, exigindo chamadas funcionais tradicionais (`Operacao(Objeto)`), o que torna o estilo fluente menos natural.
+  * **C++17:** A ausência de distinção sintática entre procedimentos e funções exige leitura atenta da assinatura (`void` vs tipo de retorno e qualificadores `const`) para identificar efeitos colaterais.
+* **Impacto nas Propriedades:** Ada 2012 promove a legibilidade estrutural e a verificabilidade de contratos sobre processos e dados. C++17 favorece a redigibilidade e a reusabilidade orientada a objetos, permitindo compor abstrações complexas com sintaxe uniforme.
+* **Trade-off:** Ada 2012 impõe uma separação rigorosa entre procedimentos, funções e estruturas de dados para maximizar a clareza de intenção e a verificação estática, sacrificando parte da fluidez sintática orientada a objetos. C++17 privilegia a uniformidade e a coesão sintática das classes, aceitando maior acoplamento entre a interface de dados e suas operações.
+
+### Referências do Tópico
+* ISO/IEC 8652:2012(E). *Ada Reference Manual: Language and Standard Libraries* (Seção 6 - Subprograms; Seção 3.8 - Record Types). Geneva: ISO, 2012.
+* ISO/IEC 14882:2017. *Programming Languages - C++* (Cláusula 12 - Classes). Geneva: ISO, 2017.
+* SEBESTA, Robert W. *Concepts of Programming Languages*. 11. ed. Pearson, 2016.

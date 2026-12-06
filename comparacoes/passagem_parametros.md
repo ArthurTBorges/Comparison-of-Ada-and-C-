@@ -1,0 +1,19 @@
+## Passagem de Parâmetros
+
+* **Como Ada 2012 trata o conceito:** Ada 2012 abstrai o mecanismo físico de transmissão de dados e especifica a passagem de parâmetros pela direção semântica do fluxo de informação, por meio dos modos `in` (somente leitura, modo padrão), `out` (somente escrita) e `in out` (leitura e escrita). A escolha entre cópia (valor/resultado) ou referência é definida pela linguagem conforme a categoria do tipo: tipos escalares e de acesso são obrigatoriamente passados por cópia, enquanto tipos compostos grandes (como registros e arrays) são passados por referência a critério do compilador. Além disso, Ada 2012 passou a permitir modos `out` e `in out` também em `functions`.
+* **Como C++17 trata o conceito:** C++17 exige que o programador controle explicitamente o mecanismo de passagem na assinatura da função, escolhendo entre passagem por valor (`T`, realizando cópia ou movimentação), por referência (`T&`), por referência constante (`const T&`), por referência rvalue (`T&&`) ou por ponteiro (`T*`). A direção do fluxo não é um construto sintático separado, sendo controlada indiretamente pelo qualificador `const`.
+* **Principais diferenças:** Ada 2012 separa a intenção lógica de uso do dado (`in`, `out`, `in out`) da sua estratégia de alocação e cópia em baixo nível, enquanto C++17 expõe diretamente o mecanismo de memória utilizado na passagem, delegando ao programador a decisão sobre cópias, referências e imutabilidade.
+* **Decisão de Projeto:** Ada busca proteger o desenvolvedor contra detalhes de representação de máquina e garantir portabilidade semântica entre arquiteturas distintas. C++17 segue o princípio de controle total sobre recursos e abstração de custo zero, exigindo que o programador especifique exatamente quando uma cópia deve ocorrer ou quando um endereço de memória deve ser compartilhado.
+* **Vantagens:**
+  * **Ada 2012:** Garantia estática de que parâmetros `in` não sofrem mutação, independência da arquitetura de hardware e proteção contra aliasing acidental em tipos escalares.
+  * **C++17:** Controle determinístico sobre desempenho e uso de memória, suporte à semântica de movimentação (`T&&`) para evitar cópias custosas e clareza imediata sobre o custo de passagem de cada argumento.
+* **Desvantagens:**
+  * **Ada 2012:** O programador não tem controle direto sobre se um registro será passado por cópia ou referência, o que pode gerar comportamento dependente de compilador em cenários raros de aliasing ou exceções.
+  * **C++17:** Maior carga cognitiva e risco de erros graves, como o esquecimento de `const` permitindo mutações indesejadas, cópias acidentais de objetos pesados passados por valor ou referências pendentes (*dangling references*).
+* **Impacto nas Propriedades:** Ada 2012 favorece a confiabilidade, a portabilidade e a facilidade de aprendizado ao unificar a semântica de passagem. C++17 maximiza a eficiência e o controle fino de recursos, mas penaliza a segurança e a simplicidade para programadores menos experientes.
+* **Trade-off:** Ada 2012 abre mão do controle explícito sobre o mecanismo físico de passagem em favor de uma semântica declarativa segura e portável. Em contrapartida, C++17 entrega controle granular sobre cópias e referências para extrair desempenho máximo, exigindo rigor técnico para evitar falhas de mutabilidade e tempo de vida.
+
+### Referências do Tópico
+* ISO/IEC 8652:2012(E). *Ada Reference Manual: Language and Standard Libraries* (Seção 6.2 - Formal Parameter Modes). Geneva: ISO, 2012.
+* ISO/IEC 14882:2017. *Programming Languages - C++* (Cláusula 11.3.5 - Functions). Geneva: ISO, 2017.
+* MEYERS, Scott. *Effective Modern C++: 42 Specific Ways to Improve Your Use of C++11 and C++14*. O'Reilly Media, 2015.

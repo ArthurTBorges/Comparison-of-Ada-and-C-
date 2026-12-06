@@ -1,0 +1,19 @@
+## Funções como Valores
+
+* **Como Ada 2012 trata o conceito:** Ada 2012 não trata funções como valores puros de primeira classe com alocação dinâmica implícita. A linguagem não possui expressões lambda anônimas nem *closures* que sobrevivem ao escopo em que foram criadas. Em vez disso, permite manipular subprogramas como valores por meio de tipos *access-to-subprogram* (ponteiros fortemente tipados para funções ou procedimentos) combinados com o atributo `'Access`. Embora subprogramas aninhados possam capturar variáveis do escopo envolvente e serem passados para baixo (*downward closures*), regras rígidas de acessibilidade impedem que o ponteiro escape para um escopo mais externo que o da função local.
+* **Como C++17 trata o conceito:** C++17 oferece suporte abrangente a funções como valores. Além dos ponteiros de função herdados do C, a linguagem dispõe de expressões lambda anônimas que atuam como *closures* completas, permitindo capturar variáveis do escopo léxico por valor (`[=]`), por referência (`[&]`) ou por movimentação (*init-capture* `[x = std::move(y)]`), além de permitir lambdas `constexpr` e wrappers polimórficos por meio de `std::function`.
+* **Principais diferenças:** Enquanto Ada 2012 exige que subprogramas sejam previamente nomeados e impõe restrições estáticas de tempo de vida para impedir que *closures* escapem da pilha, C++17 permite criar funções anônimas inline com captura flexível de estado e armazenamento em estruturas genéricas.
+* **Decisão de Projeto:** Ada 2012 mantém a restrição contra *closures* de escape para evitar alocação oculta na *heap* e preservar a previsibilidade temporal e espacial exigida em sistemas de tempo real e alta integridade. C++17 adotou expressões lambda traduzidas em classes anônimas (*functors*) geradas em tempo de compilação para oferecer expressividade funcional com custo de execução zero (*zero-overhead*) quando otimizadas via *inlining*.
+* **Vantagens:**
+  * **Ada 2012:** Ausência total de alocações implícitas na *heap*, eliminação estática de ponteiros pendentes para subprogramas locais e análise determinística do uso de pilha.
+  * **C++17:** Alta expressividade para programação funcional, algoritmos da STL e *callbacks*, com possibilidade de *inlining* agressivo pelo compilador e suporte a lambdas em tempo de compilação (`constexpr`).
+* **Desvantagens:**
+  * **Ada 2012:** Verbosidade elevada para expressar comportamentos simples de ordem superior, exigindo a declaração separada de tipos `access` e subprogramas nomeados.
+  * **C++17:** Risco de comportamento indefinido caso uma *closure* capture variáveis locais por referência (`[&]`) e sobreviva ao escopo da função criadora, além do custo de *type erasure* e possível alocação dinâmica ao utilizar `std::function`.
+* **Impacto nas Propriedades:** Ada 2012 privilegia a confiabilidade, a previsibilidade de memória e a segurança temporal. C++17 favorece fortemente a redigibilidade, a concisão e a eficiência de execução em algoritmos genéricos, mas introduz riscos de gerenciamento de tempo de vida nas capturas por referência.
+* **Trade-off:** Ada 2012 restringe a expressividade funcional e a criação de funções anônimas para garantir que nenhuma alocação dinâmica oculta ou referência inválida ocorra em tempo de execução. Já C++17 fornece *closures* extremamente poderosas e rápidas, transferindo ao programador a responsabilidade de gerenciar corretamente a captura e o tempo de vida das variáveis envolvidas.
+
+### Referências do Tópico
+* ISO/IEC 8652:2012(E). *Ada Reference Manual: Language and Standard Libraries* (Seção 3.10.2 - Operations of Access Types). Geneva: ISO, 2012.
+* ISO/IEC 14882:2017. *Programming Languages - C++* (Cláusula 8.1.5 - Lambda Expressions). Geneva: ISO, 2017.
+* STROUSTRUP, Bjarne. *The C++ Programming Language*. 4. ed. Addison-Wesley, 2013.
