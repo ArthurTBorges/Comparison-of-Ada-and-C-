@@ -1,6 +1,17 @@
 # Comparison-of-Ada-and-C-
 A comparative study of Ada and C++, exploring their syntax, programming paradigms, memory management, type systems, performance, and safety features. The repository highlights the main similarities and differences between the two languages through practical code examples and analysis.
 
+## Motivação
+
+A escolha do par **Ada** (linguagem histórica) e **C++** (linguagem contemporânea) ocorreu principalmente pelo fato de ambas terem surgido no início da década de 1980 com o propósito de atender ao desenvolvimento de sistemas complexos e de alto desempenho, mas seguindo ideias de projeto opostas que moldaram suas trajetórias até os dias atuais.
+
+* **Enquadramento Histórico e Contemporâneo:** Projetada para o Departamento de Defesa dos Estados Unidos (Ada 83), a linguagem **Ada** consolidou-se como uma tecnologia usada em sistemas legados (aviação, defesa, sistemas ferroviários e aeroespaciais). Em contrapartida, o **C++**  originalmente feito como uma extensão orientada a objetos da linguagem C passou por contínuas mudanças, mantendo-se como uma das linguagens contemporâneas mais relevantes e ativamente utilizadas na indústria de software (motores de jogos, sistemas operacionais, navegadores e infraestrutura de alta performance).
+* **Contraste nas Decisões de Projeto e *Trade-offs*:** A comparação entre as duas linguagens permite investigar diretamente o conflito entre **segurança estrita/confiabilidade** e **flexibilidade/controle de baixo nível**:
+  * **Ada** prioriza a legibilidade, a prevenção de erros em tempo de compilação e execução, um sistema de tipos extremamente rígido e suporte nativo à concorrência em favor da previsibilidade.
+  * **C++** prioriza o princípio de *zero-overhead* ("não pague pelo que não usa"), a compatibilidade retroativa com C e o controle direto sobre a memória e o *hardware*, transferindo maior responsabilidade ao programador e oferecendo abstrações poderosas em troca de maior complexidade da linguagem.
+
+Dessa forma, o estudo comparativo entre Ada e C++ evidencia como diferentes prioridades de engenharia influenciam mecanismos centrais, como sistema de tipos, gerenciamento de memória, modularização, programação genérica e tratamento de exceções.
+
 ## Estrutura do projeto
 
 - `ADA/`: exemplos organizados por tema (`escopo/`, `tipos/`, `memoria/`, `expressoes/`, `modularizacao/`, `compilacao_separada/`, `polimorfismo/`, `programacao_generica/`, `sobrecarga/`, `tratamento_excecao/`).
